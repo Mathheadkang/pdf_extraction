@@ -1,0 +1,5 @@
+[gemini]
+model = "gemini-2.0-flash"
+
+[paper]
+filename = "paper_gemini_20260305_212036.md"

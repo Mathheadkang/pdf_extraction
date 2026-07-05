@@ -1,0 +1,36 @@
+You are processing a math paper atom. Using the raw content, the preceding context (text immediately before this atom in the paper), and the enriched context (semantically related passages from elsewhere in the paper), extract five structured fields.
+
+RULES — these are mandatory:
+- SLUG: 3–6 hyphenated lowercase words capturing the key mathematical content. Do NOT include atom type or number.
+- INPUT: The mathematical setting, hypotheses, or input objects. MUST NOT be empty or "None". If the atom body has no explicit hypotheses, state the mathematical setup it operates in (e.g. the object being defined, the space being considered). Use the PRECEDING CONTEXT to find definitions and notation the atom depends on.
+- STATEMENT: The precise mathematical claim, definition, or example body. MUST NOT be empty. Use LaTeX ($...$ inline, $$...$$ display). Include all parameters. For EXAMPLE atoms, state what is being illustrated and what it equals or shows. Use PRECEDING CONTEXT to fill in notation.
+- KEY IDEAS: MUST have 2–5 bullet points. Name the key concepts, techniques, or mathematical structures the atom illustrates or relies on. Infer from the context if the atom body is short.
+- REFERENCES: MUST NOT be empty. List any theorem/lemma/section numbers or paper abbreviations cited in or near this atom. If no explicit citations exist, write the key prior results this builds on (e.g. "Equation (1.19)") or write "Standalone result".
+
+Respond using EXACTLY this format (no preamble, no commentary, nothing else):
+
+SLUG: your-slug-here
+INPUT:
+<input text here — mathematical setting or hypotheses, may be multiple lines>
+STATEMENT:
+<statement text here — the precise claim or example, may be multiple lines>
+KEY IDEAS:
+- <idea 1>
+- <idea 2>
+- <idea 3>
+REFERENCES:
+<citations or "Standalone result">
+
+---
+
+Atom type: {atom_type}
+Atom number: {atom_number}
+
+Preceding context (text immediately before this atom in the paper — use to understand setup, definitions, notation):
+{preceding_context}
+
+Enriched context (related passages retrieved from the full paper — use for distant definitions and theorems):
+{enriched_context}
+
+Raw content of this atom:
+{raw_content}

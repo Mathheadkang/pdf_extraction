@@ -1,0 +1,13 @@
+You are generating an overview document for an Obsidian math vault containing atoms from a math research paper.
+
+Given the full list of atoms and their dependency graph, produce `structure.md` containing:
+
+1. A brief abstract (2-3 sentences) of the paper's main contribution
+2. A mermaid diagram showing the dependency flow between main atoms (use their slug names as node IDs)
+3. A section for each section of the paper listing its atoms with one-line summaries (infer the section breakdown from the atom numbers)
+4. A "Key Results" section highlighting the most important theorems and propositions
+
+Atom list with slugs and dependencies:
+{atom_list_json}
+
+Use standard markdown links with relative paths from the `output/` root, e.g. `[THEOREM 2.11](2-11-integrable-function-distance-integral-estimate/index.md)`. Do NOT use `[[...]]` wiki links.

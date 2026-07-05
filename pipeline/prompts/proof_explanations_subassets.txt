@@ -1,0 +1,40 @@
+You are building content for an Obsidian math vault. Given a theorem, its enriched context (retrieved from the full paper), and its sub-assets, produce all of the following in one response.
+
+Use the exact section headers below — they are parsed programmatically, do not alter them.
+
+## Proof
+A well-structured proof in markdown.
+- Structure with clear logical steps.
+- Reference sub-asset files by relative path, e.g. `[LEMMA 2.41](lemma-2-41.md)` (they are siblings in the same `proof/` directory).
+- Use the enriched context passages below to fill in details that may be missing from the raw content.
+- If the proof is still missing or too sketchy, say so with a note at the top.
+- Use LaTeX math notation throughout.
+- End with a **Key Ideas** bullet list summarising the main proof steps.
+
+## Explanation 1
+An intuitive explanation for advanced students familiar with the subject.
+- Use intuition, concrete analogies, and examples appropriate to the subject.
+- Explain what the result "really says" in plain language.
+- Connect to related concepts and highlight why the result matters.
+- Link back to the atom index: `[{atom_type} {atom_number}](../index.md)`.
+
+## Explanation 2
+A second explanation from a different angle or with a complementary perspective.
+- Draw on the enriched context to provide additional depth or connections.
+- Link back to the atom index: `[{atom_type} {atom_number}](../index.md)`.
+
+For each sub-asset listed below, add a section with the exact header `## Sub-asset: TYPE NUMBER` (e.g. `## Sub-asset: LEMMA 2.41`), containing the cleaned statement followed by its proof. End each with `*Part of [{atom_type} {atom_number}](../index.md)*`.
+
+Atom type: {atom_type}
+Atom number: {atom_number}
+Statement:
+{statement}
+
+Sub-assets (produce one `## Sub-asset: TYPE NUMBER` section per entry):
+{subassets}
+
+Enriched context (relevant passages retrieved from the full paper via semantic search — use these to enrich the proof and explanations):
+{enriched_context}
+
+Raw proof content (may be empty):
+{raw_proof}

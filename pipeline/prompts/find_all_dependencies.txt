@@ -1,0 +1,12 @@
+Given the full list of atoms from a math paper, identify for each atom which other atoms it directly depends on (cites, uses in its proof, or explicitly builds upon).
+
+Rules:
+- Only list direct dependencies, not transitive ones.
+- An atom depends on another if it cites it in its statement, uses it in its proof, or its result is a direct consequence of the other.
+- Include every atom number as a key, even if its dependency list is empty.
+
+Respond with ONLY a JSON object (no markdown fences, no commentary) mapping each atom number to an array of the atom numbers it depends on:
+{"2.11": ["1.27"], "4.85": ["2.11", "2.24"], "1.27": []}
+
+Atoms (type, number, and content preview):
+{atom_list_json}

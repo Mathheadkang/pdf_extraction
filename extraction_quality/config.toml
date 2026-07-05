@@ -1,0 +1,70 @@
+# =============================================================================
+# PDF Extraction Quality — Configuration
+# =============================================================================
+#
+# Set [model] active to one of:
+#   "claude" | "openai" | "gemini"          <- LLM vision models
+#   "nougat" | "marker" | "pymupdf"         <- non-LLM / local models
+#   "tesseract" | "mathpix"                 <- OCR / API models
+#   "all"                                   <- run every enabled model
+#
+# Run: python main.py pdf_data/paper.pdf
+# Override at runtime: python main.py pdf_data/paper.pdf --model claude
+# =============================================================================
+
+[model]
+active = "pymupdf"   # safe default: no API key required
+
+
+# ---------------------------------------------------------------------------
+# LLM / Vision Models
+# ---------------------------------------------------------------------------
+
+[llm.claude]
+model      = "claude-opus-4-6"          # or "claude-sonnet-4-6" for faster/cheaper
+max_tokens = 16000                         # claude supports up to 32k+ output tokens
+
+[llm.openai]
+model      = "gpt-4o"
+max_tokens = 16384                              # gpt-4o max output is 16384
+
+[llm.gemini]
+model             = "gemini-2.0-flash"         # or "gemini-2.0-pro"
+max_output_tokens = 8192                        # gemini-2.0-flash max is 8192
+pages_per_chunk   = 10                          # pages sent per API call
+
+
+# ---------------------------------------------------------------------------
+# Non-LLM / OCR Models
+# ---------------------------------------------------------------------------
+
+[ocr.nougat]
+batch_size = 1     # set to 4+ if you have a GPU
+
+[ocr.marker]
+# marker uses its own internal config; no extra options needed here
+
+[ocr.pymupdf]
+# pymupdf4llm text extraction; works on text-layer PDFs without OCR
+
+[ocr.tesseract]
+lang = "eng"       # use "eng+equ" if tesseract-ocr-equ is installed for math
+
+[ocr.mathpix]
+# app_id / app_key are read from MATHPIX_APP_ID / MATHPIX_APP_KEY in .env
+
+
+# ---------------------------------------------------------------------------
+# PDF Rendering (used by LLM models and Tesseract)
+# ---------------------------------------------------------------------------
+
+[pdf]
+dpi = 150    # increase to 200-300 for higher fidelity (slower, larger requests)
+
+
+# ---------------------------------------------------------------------------
+# Output
+# ---------------------------------------------------------------------------
+
+[output]
+dir = "output"    # relative to this config file's directory

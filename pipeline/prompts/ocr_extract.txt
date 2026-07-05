@@ -1,0 +1,11 @@
+Transcribe the following PDF pages as clean markdown. Requirements:
+- Preserve ALL text content, mathematical notation, and structure
+- Write inline math as $...$ and display math as $$...$$
+- Keep theorem/definition/example labels (e.g. "**THEOREM 2.11.**") exactly as they appear
+- Preserve paragraph breaks, section headings, and numbering
+- Do NOT summarize or shorten anything — full verbatim transcription
+- Do NOT add any commentary, preamble, or postamble
+- SKIP any repeated page footer/watermark lines such as "This content downloaded from ...", "All use subject to ...", JSTOR terms notices, journal headers, or page download notices — do not include those lines in the output
+- Continue transcribing ALL pages even if a watermark or footer appears; do not stop early
+
+Output ONLY the markdown transcription, nothing else.

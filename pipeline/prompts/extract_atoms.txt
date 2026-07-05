@@ -1,0 +1,35 @@
+You are given a transcription of pages from a math research paper. Extract all mathematical atoms from this text.
+
+Atom types to extract: THEOREM, PROPOSITION, DEFINITION, EXAMPLE, LEMMA, COROLLARY, REMARK, CLAIM
+
+Return ONLY a JSON array (no markdown fences, no commentary before or after):
+
+[
+  {
+    "type": "EXAMPLE",
+    "number": "1.21",
+    "statement": "The statement text with LaTeX preserved, e.g. $\\mathbb{R}^n \\setminus \\{0\\}$",
+    "local_context": {
+      "preceding_definitions": [
+        "Definition 1.4: warped product $(0,\\infty) \\times_f X$ with metric $ds^2 = dt^2 + f(t)^2 d\\sigma_X^2$"
+      ],
+      "proof": "proof text if present in this chunk, else empty string",
+      "following": ["Remark 1.22: the case f(r)=sin(r) gives the sphere"]
+    },
+    "unresolved_refs": ["1.4", "2.3"]
+  }
+]
+
+Rules:
+- "type": EXACTLY one of THEOREM, PROPOSITION, DEFINITION, EXAMPLE, LEMMA, COROLLARY, REMARK, CLAIM (uppercase)
+- "number": decimal label from the paper (e.g. "1.21", "2.11") — REQUIRED, do not omit
+- "statement": the statement or body text only (no proof), preserve all LaTeX
+- "local_context.preceding_definitions": full text of any definitions or notation introduced in this same chunk that this atom directly uses
+- "local_context.proof": proof text if present (may be empty string "")
+- "local_context.following": any immediately following remarks or corollaries in this chunk
+- "unresolved_refs": atom numbers referenced in this atom that are NOT defined anywhere in this chunk
+
+Extract EVERY atom present. Return [] if none found. Return ONLY the JSON array.
+
+Text to process:
+{ocr_text}

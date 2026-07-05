@@ -1,0 +1,15 @@
+[project]
+name = "pdf-extraction-workspace"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.uv.workspace]
+members = ["pipeline", "extraction_quality", "pdf_atomization"]
+
+[tool.uv]
+package = false
+dev-dependencies = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

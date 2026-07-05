@@ -1,0 +1,49 @@
+[project]
+name = "extraction-quality"
+version = "0.1.0"
+description = "Quality testing for PDF text and math extraction models"
+requires-python = ">=3.11"
+dependencies = [
+    # LLM clients
+    "anthropic>=0.40.0",
+    "openai>=1.0.0",
+    "google-genai>=1.0.0",
+    # PDF processing (always needed)
+    "pymupdf>=1.24.0",
+    "pymupdf4llm>=0.0.17",
+    "pypdf>=4.0",
+    "tqdm>=4.66",
+    # HTTP (Mathpix)
+    "requests>=2.32.0",
+    "pillow>=10.0.0",
+    # Config / secrets
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+# uv pip install -e ".[marker]"
+marker = ["marker-pdf>=0.3.0"]
+
+# uv pip install -e ".[nougat]"   (heavy: installs torch)
+nougat = ["nougat-ocr>=0.1.17"]
+
+# uv pip install -e ".[tesseract]"   (also needs: brew install tesseract)
+tesseract = ["pytesseract>=0.3.10", "pdf2image>=1.17.0"]
+
+# Install everything at once
+all = [
+    "marker-pdf>=0.3.0",
+    "nougat-ocr>=0.1.17",
+    "pytesseract>=0.3.10",
+    "pdf2image>=1.17.0",
+]
+
+[tool.uv]
+dev-dependencies = []
+
+[tool.hatch.build.targets.wheel]
+packages = ["models"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

@@ -1,0 +1,41 @@
+You are building an Obsidian math vault. Given a mathematical atom and its enriched context (retrieved from the full paper via semantic search), produce a complete structured atom entry.
+
+ATOM TYPE: {atom_type}
+ATOM NUMBER: {atom_number}
+STATEMENT: {atom_statement}
+
+LOCAL CONTEXT (from the same PDF chunk as this atom):
+{local_context}
+
+ENRICHED CONTEXT (top relevant passages retrieved from the full paper via RAG):
+{enriched_context}
+
+SUB-ASSETS (lemmas, corollaries, remarks that belong to this atom's proof or discussion):
+{subassets}
+
+KNOWN ATOMS (only these numbers exist in this paper — DEPENDENCIES must come from this list):
+{known_atoms}
+
+---
+
+Produce the following output using EXACTLY these markers (they are parsed programmatically — do not alter the headers or the SLUG/DEPENDENCIES lines):
+
+SLUG: <3-6 hyphenated lowercase words capturing the key mathematical content — do NOT include the type or number>
+DEPENDENCIES: <JSON array of atom numbers this atom directly depends on — ONLY use numbers from the KNOWN ATOMS list below, e.g. ["1.4", "2.3"] — use [] if none or if dependencies are not in the known list>
+
+## Statement
+The clean, complete mathematical statement with full LaTeX (inline $...$ or display $$...$$). Keep all hypotheses and conclusions. Remove OCR artifacts and page numbers. Stop as soon as the statement ends — do NOT include any proof or remarks.
+
+## Proof
+A well-structured proof in markdown with LaTeX. Reference related lemmas/corollaries by their filename when citing them (e.g. `[LEMMA 2.41](lemma-2-41.md)` — they are siblings in the same `proof/` directory).
+If no proof is provided in the source material, write:
+> [!WARNING] No proof provided in source paper — the following is an LLM-generated proof sketch.
+End with a **Key Ideas** bullet summary.
+
+## Explanation 1
+An intuitive explanation for a graduate student familiar with the subject area. Use analogies, concrete examples, and geometric or physical intuition where appropriate. Explain what the result "really says" and why it matters.
+
+## Explanation 2
+A second perspective: connections to other areas of mathematics, generalizations, special cases, or conceptual counterexamples that illuminate the scope and limitations of the result.
+
+For each sub-asset listed in SUB-ASSETS above (if any), add a section with the EXACT header `## Sub-asset: TYPE NUMBER` (e.g. `## Sub-asset: REMARK 4.98`), containing the cleaned statement followed by its proof or explanation. End each with `*Part of [{atom_type} {atom_number}](../index.md)*`.
